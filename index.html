@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pembelajaran Sosiologi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-correct {
+            animation: pulseGreen 0.6s ease-in-out;
+        }
+        .pulse-wrong {
+            animation: pulseRed 0.6s ease-in-out;
+        }
+        @keyframes pulseGreen {
+            0%, 100% { background-color: rgb(34, 197, 94); }
+            50% { background-color: rgb(22, 163, 74); }
+        }
+        @keyframes pulseRed {
+            0%, 100% { background-color: rgb(239, 68, 68); }
+            50% { background-color: rgb(220, 38, 38); }
+        }
+        
+        /* Responsive improvements */
+        .nav-btn {
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        @media (max-width: 640px) {
+            .nav-btn {
+                min-width: 100px;
+                padding: 0.75rem 1rem;
+                font-size: 0.875rem;
+            }
+            
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem !important;
+            }
+            
+            h2 {
+                font-size: 1.5rem !important;
+            }
+            
+            h3 {
+                font-size: 1.25rem !important;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .text-4xl {
+                font-size: 2rem !important;
+            }
+            
+            .text-2xl {
+                font-size: 1.5rem !important;
+            }
+            
+            .text-xl {
+                font-size: 1.25rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-btn {
+                min-width: 90px;
+                padding: 0.5rem 0.75rem;
+                font-size: 0.8rem;
+            }
+            
+            .p-8 {
+                padding: 1rem !important;
+            }
+            
+            .p-6 {
+                padding: 1rem !important;
+            }
+            
+            .p-4 {
+                padding: 0.75rem !important;
+            }
+            
+            .mb-8 {
+                margin-bottom: 1.5rem !important;
+            }
+            
+            .mb-6 {
+                margin-bottom: 1rem !important;
+            }
+        }
+        
+        /* Ensure text is readable on all devices */
+        .text-sm {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        
+        /* Better button spacing on mobile */
+        .flex.justify-between {
+            gap: 1rem;
+        }
+        
+        @media (max-width: 640px) {
+            .flex.justify-between {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .flex.justify-between > * {
+                width: 100%;
+                max-width: 200px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-indigo-800 mb-2">📚 Aplikasi Pembelajaran Sosiologi</h1>
+            <p class="text-lg text-gray-600">Pelajari konsep dasar sosiologi dengan mudah dan menyenangkan!</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-6 sm:mb-8 px-2">
+            <button onclick="showSection('materi')" class="nav-btn bg-blue-600 hover:bg-blue-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold transition-colors flex-1 sm:flex-none min-w-0">
+                <span class="hidden sm:inline">📖 </span>Materi
+            </button>
+            <button onclick="showSection('mnemonik')" class="nav-btn bg-green-600 hover:bg-green-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold transition-colors flex-1 sm:flex-none min-w-0">
+                <span class="hidden sm:inline">🧠 </span>Mnemonik
+            </button>
+            <button onclick="showSection('quiz')" class="nav-btn bg-purple-600 hover:bg-purple-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold transition-colors flex-1 sm:flex-none min-w-0">
+                <span class="hidden sm:inline">📝 </span>Latihan Soal
+            </button>
+        </div>
+
+        <!-- Materi Section -->
+        <div id="materi" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+                <h2 class="text-2xl font-bold text-blue-800 mb-6 flex items-center">
+                    <span class="mr-3">📚</span>Materi Pembelajaran Sosiologi
+                </h2>
+                
+                <div class="space-y-6">
+                    <div class="border-l-4 border-blue-500 pl-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">1. Objek Kajian Sosiologi</h3>
+                        <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                            <p class="text-gray-700 leading-relaxed">
+                                <strong>Definisi:</strong> Sosiologi adalah ilmu yang mempelajari masyarakat, interaksi sosial, dan pola-pola perilaku manusia dalam kelompok.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div class="bg-green-50 p-3 sm:p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2 text-sm sm:text-base">✅ Yang Dipelajari Sosiologi:</h4>
+                                <ul class="text-xs sm:text-sm text-gray-700 space-y-1">
+                                    <li>• Interaksi sosial antar individu/kelompok</li>
+                                    <li>• Perubahan pola perilaku masyarakat</li>
+                                    <li>• Struktur dan institusi sosial</li>
+                                    <li>• Dampak sosial dari perubahan teknologi</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 p-3 sm:p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-2 text-sm sm:text-base">❌ Bukan Kajian Sosiologi:</h4>
+                                <ul class="text-xs sm:text-sm text-gray-700 space-y-1">
+                                    <li>• Fenomena alam murni (gempa, virus)</li>
+                                    <li>• Gangguan medis individual</li>
+                                    <li>• Perubahan biologis/genetik</li>
+                                    <li>• Trauma psikologis individual</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-l-4 border-green-500 pl-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">2. Sejarah Lahirnya Sosiologi</h3>
+                        <div class="bg-green-50 p-4 rounded-lg mb-4">
+                            <p class="text-gray-700 leading-relaxed">
+                                <strong>Auguste Comte (1798-1857)</strong> - "Bapak Sosiologi" menciptakan istilah "sosiologi" karena perubahan besar di Eropa abad ke-19.
+                            </p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-yellow-800 mb-2">🏭 Latar Belakang Lahirnya Sosiologi:</h4>
+                            <ul class="text-sm text-gray-700 space-y-2">
+                                <li><strong>Revolusi Industri:</strong> Mengubah struktur ekonomi dan sosial</li>
+                                <li><strong>Revolusi Prancis:</strong> Mengguncang tatanan politik tradisional</li>
+                                <li><strong>Kebutuhan Penjelasan Ilmiah:</strong> Perubahan cepat butuh analisis rasional dan sistematis</li>
+                                <li><strong>Keterbatasan Pendekatan Lama:</strong> Filosofi spekulatif tidak cukup menjelaskan realitas sosial baru</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="border-l-4 border-purple-500 pl-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">3. Peran Sosiolog dalam Masyarakat</h3>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 mb-2">🔍 Fungsi Utama Sosiolog:</h4>
+                            <ul class="text-sm text-gray-700 space-y-2">
+                                <li><strong>Analisis Struktural:</strong> Mengidentifikasi hambatan sistemik dalam masyarakat</li>
+                                <li><strong>Penelitian Empiris:</strong> Mengumpulkan data untuk memahami masalah sosial</li>
+                                <li><strong>Rekomendasi Kebijakan:</strong> Memberikan solusi berbasis riset</li>
+                                <li><strong>Advokasi Sosial:</strong> Memperjuangkan keadilan dan kesetaraan</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="border-l-4 border-orange-500 pl-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">4. Teori-Teori Sosiologi Utama</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-red-50 p-3 sm:p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-2 text-sm sm:text-base">⚔️ Teori Konflik</h4>
+                                <p class="text-xs sm:text-sm text-gray-700">Masyarakat dipandang sebagai arena persaingan sumber daya. Ketimpangan terjadi karena dominasi kelompok berkuasa.</p>
+                            </div>
+                            <div class="bg-blue-50 p-3 sm:p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2 text-sm sm:text-base">⚖️ Teori Fungsional</h4>
+                                <p class="text-xs sm:text-sm text-gray-700">Masyarakat seperti organisme yang berusaha mencapai keseimbangan. Setiap bagian memiliki fungsi.</p>
+                            </div>
+                            <div class="bg-green-50 p-3 sm:p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2 text-sm sm:text-base">🎭 Teori Interaksionisme</h4>
+                                <p class="text-xs sm:text-sm text-gray-700">Fokus pada bagaimana individu menafsirkan simbol dan makna dalam interaksi sehari-hari.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mnemonik Section -->
+        <div id="mnemonik" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-green-800 mb-6 flex items-center">
+                    <span class="mr-3">🧠</span>Mnemonik & Tips Menghapal
+                </h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-blue-800 mb-4">🎯 Objek Kajian Sosiologi</h3>
+                        <div class="bg-white p-4 rounded-lg mb-4">
+                            <h4 class="font-bold text-blue-700 mb-2">Mnemonik: "SIIP" (Sosial Interaksi Institusi Pola)</h4>
+                            <ul class="text-gray-700 space-y-1">
+                                <li><strong>S</strong>osial - Hubungan antar manusia</li>
+                                <li><strong>I</strong>nteraksi - Komunikasi dan tindakan bersama</li>
+                                <li><strong>I</strong>nstitusi - Lembaga-lembaga masyarakat</li>
+                                <li><strong>P</strong>ola - Pola perilaku dan perubahan</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-100 p-3 rounded border-l-4 border-yellow-500">
+                            <p class="text-sm text-gray-700"><strong>Tips:</strong> Jika ada kata "interaksi sosial", "pola perilaku", atau "perubahan masyarakat" → itu sosiologi!</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-green-800 mb-4">📚 Sejarah Sosiologi</h3>
+                        <div class="bg-white p-4 rounded-lg mb-4">
+                            <h4 class="font-bold text-green-700 mb-2">Mnemonik: "ARIP" (Auguste Revolusi Industri Prancis)</h4>
+                            <ul class="text-gray-700 space-y-1">
+                                <li><strong>A</strong>uguste Comte - Bapak Sosiologi</li>
+                                <li><strong>R</strong>evolusi Industri - Mengubah ekonomi</li>
+                                <li><strong>I</strong>lmiah - Butuh penjelasan rasional</li>
+                                <li><strong>P</strong>rancis - Revolusi politik</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-100 p-3 rounded border-l-4 border-yellow-500">
+                            <p class="text-sm text-gray-700"><strong>Ingat:</strong> Abad ke-19 = Perubahan Besar = Butuh Ilmu Baru = Sosiologi Lahir!</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-purple-800 mb-4">🔍 Peran Sosiolog</h3>
+                        <div class="bg-white p-4 rounded-lg mb-4">
+                            <h4 class="font-bold text-purple-700 mb-2">Mnemonik: "ARRA" (Analisis Riset Rekomendasi Advokasi)</h4>
+                            <ul class="text-gray-700 space-y-1">
+                                <li><strong>A</strong>nalisis - Mengkaji masalah struktural</li>
+                                <li><strong>R</strong>iset - Mengumpulkan data empiris</li>
+                                <li><strong>R</strong>ekomendasi - Memberikan solusi</li>
+                                <li><strong>A</strong>dvokasi - Memperjuangkan keadilan</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-orange-50 to-orange-100 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-orange-800 mb-4">⚖️ Teori Sosiologi</h3>
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-bold text-orange-700 mb-2">Mnemonik: "KFI" (Konflik Fungsional Interaksi)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
+                                <div class="text-center p-3 bg-red-50 rounded-lg">
+                                    <div class="text-2xl mb-2">⚔️</div>
+                                    <p class="font-semibold text-red-600 text-sm sm:text-base">KONFLIK</p>
+                                    <p class="text-xs text-gray-600">Persaingan & Dominasi</p>
+                                </div>
+                                <div class="text-center p-3 bg-blue-50 rounded-lg">
+                                    <div class="text-2xl mb-2">⚖️</div>
+                                    <p class="font-semibold text-blue-600 text-sm sm:text-base">FUNGSIONAL</p>
+                                    <p class="text-xs text-gray-600">Keseimbangan & Fungsi</p>
+                                </div>
+                                <div class="text-center p-3 bg-green-50 rounded-lg">
+                                    <div class="text-2xl mb-2">🎭</div>
+                                    <p class="font-semibold text-green-600 text-sm sm:text-base">INTERAKSI</p>
+                                    <p class="text-xs text-gray-600">Simbol & Makna</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz" class="section">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-purple-800 mb-6 flex items-center">
+                    <span class="mr-3">📝</span>Latihan Soal
+                </h2>
+                
+                <div id="quiz-container">
+                    <!-- Quiz questions will be inserted here -->
+                </div>
+                
+                <div class="flex flex-col sm:flex-row justify-between items-center mt-6 gap-4">
+                    <button onclick="previousQuestion()" id="prevBtn" class="w-full sm:w-auto bg-gray-500 hover:bg-gray-600 text-white px-4 sm:px-6 py-2 rounded-lg font-semibold transition-colors disabled:opacity-50 order-2 sm:order-1">
+                        <span class="hidden sm:inline">← </span>Sebelumnya
+                    </button>
+                    <div class="text-center order-1 sm:order-2">
+                        <span id="questionCounter" class="text-base sm:text-lg font-semibold text-gray-700">Soal 1 dari 4</span>
+                    </div>
+                    <button onclick="nextQuestion()" id="nextBtn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-4 sm:px-6 py-2 rounded-lg font-semibold transition-colors order-3">
+                        Selanjutnya<span class="hidden sm:inline"> →</span>
+                    </button>
+                </div>
+                
+                <div id="results" class="hidden mt-8 p-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg">
+                    <h3 class="text-xl font-bold text-green-800 mb-4">🎉 Hasil Quiz</h3>
+                    <div id="scoreDisplay" class="text-lg font-semibold mb-4"></div>
+                    <button onclick="restartQuiz()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                        🔄 Ulangi Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data
+        const quizData = [
+            {
+                question: "Objek kajian sosiologi memiliki karakteristik yang khas dibandingkan dengan cabang ilmu lainnya. Di antara pernyataan berikut, manakah yang paling tepat menggambarkan objek kajian sosiologi?",
+                options: [
+                    "Kecanduan teknologi yang menyebabkan gangguan tidur dan penurunan fungsi otak di kalangan generasi muda.",
+                    "Perubahan pola interaksi sosial akibat penggunaan media digital di kalangan remaja urban dan rural.",
+                    "Penyebaran virus yang mengubah struktur genetik tubuh manusia dalam jangka panjang.",
+                    "Gempa bumi besar yang memicu reaksi emosional kolektif di kalangan warga kota.",
+                    "Long COVID yang menyebabkan trauma psikologis mendalam pada kelompok penyintas tertentu."
+                ],
+                correct: 1,
+                explanation: "Jawaban B benar karena sosiologi mempelajari perubahan pola interaksi sosial dan dampak teknologi terhadap hubungan antar manusia. Pilihan lain fokus pada aspek medis (A, C, E) atau fenomena alam (D) yang bukan kajian utama sosiologi."
+            },
+            {
+                question: "Di abad ke-19, masyarakat Eropa mengalami perubahan besar-besaran akibat Revolusi Industri dan Revolusi Prancis. Dalam konteks inilah, Auguste Comte mengusulkan lahirnya Sosiologi sebagai ilmu yang berdiri sendiri. Gagasan Comte tersebut muncul karena....",
+                options: [
+                    "Belum adanya seorang filsuf yang mengkaji tentang masyarakat beserta permasalahannya.",
+                    "Konflik kelas yang meningkat saat itu hanya dapat diselesaikan melalui pendekatan spiritual dan moral tradisional.",
+                    "Masyarakat pascarevolusi tidak lagi membutuhkan ilmu tentang manusia, melainkan teknologi dan sains alam.",
+                    "Perubahan sosial yang cepat membutuhkan penjelasan rasional yang dapat diuji secara sistematis dan ilmiah.",
+                    "Pendekatan spekulatif dan reflektif dinilai lebih ilmiah daripada eksperimen dalam memahami masyarakat."
+                ],
+                correct: 3,
+                explanation: "Jawaban D benar. Auguste Comte melihat bahwa perubahan sosial yang cepat akibat revolusi memerlukan pendekatan ilmiah yang sistematis, bukan hanya spekulasi filosofis. Sosiologi lahir untuk memberikan penjelasan rasional terhadap fenomena sosial baru."
+            },
+            {
+                question: "Setelah mengikuti pelatihan kerja, banyak peserta dari latar belakang pendidikan rendah tetap sulit mendapat pekerjaan. Pada kasus ini, peran yang dapat dilakukan oleh seorang sosiolog adalah....",
+                options: [
+                    "Menyarankan peserta dari desa untuk lebih kompetitif dan berpikir modern.",
+                    "Menyusun kampanye motivasi kerja keras di kalangan masyarakat desa.",
+                    "Menganalisis hambatan struktural dan merekomendasikan desain pelatihan berbasis kebutuhan lokal.",
+                    "Membandingkan jumlah pengangguran di kota dan desa sebagai bentuk pengawasan publik.",
+                    "Mengawasi lembaga pelatihan agar disiplin dalam mendata keberhasilan program."
+                ],
+                correct: 2,
+                explanation: "Jawaban C benar. Sosiolog berperan menganalisis hambatan struktural (seperti kurangnya jaringan kerja, kesenjangan pendidikan) dan memberikan rekomendasi kebijakan yang berbasis riset untuk mengatasi masalah sistemik."
+            },
+            {
+                question: "Sebuah sekolah menerapkan pembelajaran daring, namun siswa dari keluarga mampu mengalami peningkatan nilai 25% sedangkan siswa kurang mampu mengalami penurunan 15%. Manakah analisis sosiologis yang PALING RELEVAN?",
+                options: [
+                    "Kebijakan ini justru memperkuat ketimpangan karena keluarga mampu memiliki modal sosial dan kultural yang tidak dimiliki keluarga miskin.",
+                    "Ketimpangan ini menunjukkan bahwa sistem belum sepenuhnya berfungsi seimbang, namun dalam jangka panjang akan menyesuaikan melalui adaptasi sosial.",
+                    "Perbedaan hasil belajar mencerminkan bagaimana siswa dari berbagai latar belakang menafsirkan dan merespons simbol digital secara berbeda.",
+                    "Program daring ini memperlihatkan bahwa hanya siswa yang memiliki kemandirian belajar tinggi yang mampu memanfaatkan teknologi secara optimal.",
+                    "Ketertinggalan siswa miskin dapat diatasi jika orang tua lebih proaktif mendampingi anak belajar dengan tablet."
+                ],
+                correct: 0,
+                explanation: "Jawaban A benar (Teori Konflik). Keluarga mampu memiliki modal sosial (jaringan dukungan) dan modal kultural (pengetahuan teknologi, kemampuan mendampingi) yang tidak dimiliki keluarga miskin, sehingga kebijakan yang sama justru memperdalam ketimpangan."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let score = 0;
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            document.getElementById(sectionName).classList.add('fade-in');
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-white');
+            });
+            event.target.classList.add('ring-2', 'ring-white');
+            
+            // Initialize quiz if quiz section is selected
+            if (sectionName === 'quiz') {
+                initializeQuiz();
+            }
+        }
+
+        // Quiz functions
+        function initializeQuiz() {
+            currentQuestion = 0;
+            userAnswers = [];
+            score = 0;
+            document.getElementById('results').classList.add('hidden');
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const question = quizData[currentQuestion];
+            const container = document.getElementById('quiz-container');
+            
+            container.innerHTML = `
+                <div class="fade-in">
+                    <div class="mb-6">
+                        <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-4 leading-relaxed">
+                            ${currentQuestion + 1}. ${question.question}
+                        </h3>
+                        <div class="space-y-2 sm:space-y-3">
+                            ${question.options.map((option, index) => `
+                                <label class="flex items-start p-3 sm:p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-300 transition-colors ${userAnswers[currentQuestion] === index ? 'border-blue-500 bg-blue-50' : ''}">
+                                    <input type="radio" name="answer" value="${index}" class="mt-1 mr-2 sm:mr-3 flex-shrink-0" ${userAnswers[currentQuestion] === index ? 'checked' : ''} onchange="selectAnswer(${index})">
+                                    <span class="text-gray-700 text-sm sm:text-base leading-relaxed">${String.fromCharCode(65 + index)}. ${option}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ${userAnswers[currentQuestion] !== undefined ? `
+                        <div class="mt-4 sm:mt-6 p-3 sm:p-4 ${userAnswers[currentQuestion] === question.correct ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'} border-2 rounded-lg">
+                            <h4 class="font-semibold ${userAnswers[currentQuestion] === question.correct ? 'text-green-800' : 'text-red-800'} mb-2 text-sm sm:text-base">
+                                ${userAnswers[currentQuestion] === question.correct ? '✅ Benar!' : '❌ Salah!'}
+                            </h4>
+                            <p class="text-gray-700 text-xs sm:text-sm leading-relaxed">${question.explanation}</p>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            // Update navigation
+            document.getElementById('questionCounter').textContent = `Soal ${currentQuestion + 1} dari ${quizData.length}`;
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = currentQuestion === quizData.length - 1 ? 'Selesai' : 'Selanjutnya →';
+        }
+
+        function selectAnswer(answerIndex) {
+            userAnswers[currentQuestion] = answerIndex;
+            
+            // Add visual feedback
+            const labels = document.querySelectorAll('label');
+            labels.forEach((label, index) => {
+                label.classList.remove('border-blue-500', 'bg-blue-50');
+                if (index === answerIndex) {
+                    label.classList.add('border-blue-500', 'bg-blue-50');
+                }
+            });
+            
+            // Show explanation after a short delay
+            setTimeout(() => {
+                displayQuestion();
+            }, 300);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        function showResults() {
+            // Calculate score
+            score = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === quizData[index].correct) {
+                    score++;
+                }
+            });
+            
+            const percentage = Math.round((score / quizData.length) * 100);
+            let grade, message, color;
+            
+            if (percentage >= 80) {
+                grade = "Excellent! 🌟";
+                message = "Pemahaman Anda tentang sosiologi sangat baik!";
+                color = "text-green-600";
+            } else if (percentage >= 60) {
+                grade = "Good! 👍";
+                message = "Pemahaman Anda cukup baik, terus belajar!";
+                color = "text-blue-600";
+            } else {
+                grade = "Keep Learning! 📚";
+                message = "Pelajari kembali materi dan coba lagi!";
+                color = "text-orange-600";
+            }
+            
+            document.getElementById('scoreDisplay').innerHTML = `
+                <div class="text-center">
+                    <div class="text-2xl sm:text-3xl font-bold ${color} mb-2">${grade}</div>
+                    <div class="text-lg sm:text-xl mb-2">Skor: ${score}/${quizData.length} (${percentage}%)</div>
+                    <div class="text-sm sm:text-base text-gray-600">${message}</div>
+                </div>
+            `;
+            
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('results').classList.remove('hidden');
+            document.querySelector('.flex.justify-between').classList.add('hidden');
+        }
+
+        function restartQuiz() {
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.querySelector('.flex.justify-between').classList.remove('hidden');
+            initializeQuiz();
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('materi');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986b91bb81b587e1',t:'MTc1OTE0OTgzOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
